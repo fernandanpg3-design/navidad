@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Una Navidad para recordar</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=DM+Serif+Display&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  margin: 0;
+
+  min-height: 100vh;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding: 30px;
+
+  background:
+
+    radial-gradient(ellipse at center, #f5e8d0, #c9ad87);
+
+  font-family: 'Cormorant Garamond', serif;
+
+  color: #702b27;
+
+}
+
+.cover {
+
+  position: relative;
+
+  width: min(580px, 100%);
+
+  min-height: 790px;
+
+  padding: 42px 30px;
+
+  text-align: center;
+
+  overflow: hidden;
+
+  background:
+
+    repeating-linear-gradient(
+
+      45deg,
+
+      rgba(130,90,50,.025) 0px,
+
+      rgba(130,90,50,.025) 2px,
+
+      transparent 2px,
+
+      transparent 5px
+
+    ),
+
+    #f1e3c8;
+
+  /* Marco de cuadro antiguo */
+
+  border: 12px solid #b88a43;
+
+  outline: 2px solid #f1d89c;
+
+  outline-offset: 4px;
+
+  box-shadow:
+
+    inset 0 0 0 3px #7e2927,
+
+    inset 0 0 0 7px #d6b36e,
+
+    inset 0 0 0 10px #f6e8c9,
+
+    inset 0 0 22px rgba(94,55,27,.22),
+
+    0 12px 35px rgba(73,42,25,.35);
+
+}
+
+/* Moldura interior */
+
+.cover::before {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 13px;
+
+  border: 2px solid #a52e2b;
+
+  pointer-events: none;
+
+  box-shadow:
+
+    inset 0 0 0 3px #f1d89c,
+
+    0 0 0 1px rgba(184,138,67,.5);
+
+}
+
+.cover::after {
+
+  content: "✦";
+
+  position: absolute;
+
+  top: 13px;
+
+  right: 19px;
+
+  color: #a52e2b;
+
+  font-size: 23px;
+
+  text-shadow: 1px 1px 1px #e8c77e;
+
+}
+
+/* Adornos de las cuatro esquinas */
+
+.corner {
+
+  position: absolute;
+
+  z-index: 3;
+
+  color: #a52e2b;
+
+  font-size: 29px;
+
+  text-shadow: 1px 2px 1px #d9b56f;
+
+}
+
+.top-right {
+
+  top: 15px;
+
+  right: 18px;
+
+}
+
+.bottom-left {
+
+  bottom: 15px;
+
+  left: 18px;
+
+}
+
+.subtitle {
+
+  margin-top: 20px;
+
+  color: #9d2929;
+
+  letter-spacing: 5px;
+
+  font-size: 13px;
+
+  text-transform: uppercase;
+
+}
+
+h1 {
+
+  margin: 15px 0 5px;
+
+  font-family: 'Great Vibes', cursive;
+
+  font-size: clamp(48px, 10vw, 67px);
+
+  line-height: 1.1;
+
+  font-weight: normal;
+
+  color: #8d2928;
+
+  text-shadow: 1px 2px 1px #e5c58a;
+
+}
+
+.small-line {
+
+  color: #9d2929;
+
+  font-size: 24px;
+
+  margin: 5px 0;
+
+}
+
+/* Árbol SVG */
+
+.christmas-tree {
+
+  display: block;
+
+  width: 440px;
+
+  max-width: 100%;
+
+  height: auto;
+
+  margin: 0 auto -55px;
+
+  position: relative;
+
+  z-index: 1;
+
+  overflow: visible;
+
+}
+
+.drawn-gifts {
+
+  position: relative;
+
+  z-index: 2;
+
+  width: 330px;
+
+  max-width: 100%;
+
+  margin: -5px auto 0;
+
+}
+
+.drawn-gifts svg {
+
+  width: 100%;
+
+  overflow: visible;
+
+}
+
+.sparkles {
+
+  animation: sparkle 2s ease-in-out infinite alternate;
+
+}
+
+.tree-lights {
+
+  animation: twinkle 1.5s ease-in-out infinite alternate;
+
+}
+
+.top-star {
+
+  transform-origin: 200px 37px;
+
+  animation: starGlow 2s ease-in-out infinite;
+
+}
+
+@keyframes sparkle {
+
+  from { opacity: .35; }
+
+  to { opacity: 1; }
+
+}
+
+@keyframes twinkle {
+
+  from { opacity: .45; }
+
+  to { opacity: 1; }
+
+}
+
+@keyframes starGlow {
+
+  0%, 100% { opacity: .8; transform: scale(1); }
+
+  50% { opacity: 1; transform: scale(1.12); }
+
+}
+
+.message {
+
+  margin-top: 18px;
+
+  font-size: 20px;
+
+  color: #702b27;
+
+  font-style: italic;
+
+}
+
+button {
+
+  margin-top: 20px;
+
+  padding: 13px 29px;
+
+  border: 2px ridge #d5ad68;
+
+  background: linear-gradient(145deg, #b84438, #7f2025);
+
+  color: #fff0d4;
+
+  font-family: 'Cormorant Garamond', serif;
+
+  font-size: 19px;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 0 #68201e, 0 7px 12px rgba(0,0,0,.2);
+
+  transition: .3s;
+
+}
+
+button:hover {
+
+  transform: translateY(-3px);
+
+  background: #bd5144;
+
+}
+
+.footer {
+
+  margin-top: 22px;
+
+  color: #9d2929;
+
+  font-size: 14px;
+
+  letter-spacing: 3px;
+
+}
+
+.snow {
+
+  position: absolute;
+
+  top: -20px;
+
+  color: #fff5dc;
+
+  opacity: .65;
+
+  animation: fall linear infinite;
+
+  pointer-events: none;
+
+}
+
+@keyframes fall {
+
+  to { transform: translateY(850px) rotate(360deg); }
+
+}
+
+.cover-content {
+
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+}
+
+.cover-subtitle {
+
+  color: #a52e2b;
+
+  letter-spacing: 3px;
+
+  font-size: 12px;
+
+  margin-top: 10px;
+
+}
+
+.cover h1 {
+
+  font-family: Georgia, serif;
+
+  color: #315c40;
+
+  font-size: clamp(30px, 6vw, 43px);
+
+  line-height: 1.2;
+
+  margin: 15px 0;
+
+}
+
+.dedication-intro {
+
+  font-family: Georgia, serif;
+
+  font-size: 19px;
+
+  font-style: italic;
+
+  color: #8e302d;
+
+  margin: 18px 0;
+
+}
+
+.cover-dedications {
+
+  max-width: 430px;
+
+  margin: 10px auto;
+
+}
+
+.cover-dedications p {
+
+  font-family: Georgia, serif;
+
+  font-size: 16px;
+
+  line-height: 1.6;
+
+  font-style: italic;
+
+  color: #75452e;
+
+  margin: 15px 0;
+
+}
+
+.cover-signature {
+
+  font-family: Georgia, serif;
+
+  color: #9d2929;
+
+  font-style: italic;
+
+  font-size: 17px;
+
+  line-height: 1.7;
+
+  margin: 12px 0;
+
+}
+
+.cover-signature strong {
+
+  font-size: 24px;
+
+  color: #315c40;
+
+}
+
+.second-page {
+
+  display: none;
+
+  width: min(580px, 100%);
+
+  min-height: 790px;
+
+  margin: auto;
+
+  padding: 35px 25px;
+
+  position: relative;
+
+  color: #75352c;
+
+  background:
+
+    repeating-linear-gradient(0deg, transparent 0 30px, rgba(140,100,65,.06) 31px),
+
+    #f1e3c8;
+
+  border: 8px solid #b88a43;
+
+  box-shadow:
+
+    inset 0 0 0 3px #8e302d,
+
+    inset 0 0 0 8px #d8b779,
+
+    0 12px 35px rgba(73,42,25,.3);
+
+}
+
+.page-heading {
+
+  text-align: center;
+
+}
+
+.page-heading span,
+
+.page-bottom {
+
+  font-size: 11px;
+
+  letter-spacing: 3px;
+
+  color: #9d2929;
+
+}
+
+.page-heading h1 {
+
+  font-size: 42px;
+
+  margin: 15px 0;
+
+}
+
+.page-heading p {
+
+  font-style: italic;
+
+  font-size: 18px;
+
+}
+
+.gold-line {
+
+  color: #bd934d;
+
+  margin: 15px;
+
+}
+
+.photo-gallery {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 13px;
+
+  margin: 30px 0;
+
+}
+
+.polaroid {
+
+  width: 155px;
+
+  padding: 9px 9px 10px;
+
+  background: #fffaf0;
+
+  box-shadow: 2px 5px 12px rgba(60,35,20,.25);
+
+  cursor: pointer;
+
+  transform: rotate(-4deg);
+
+  text-align: center;
+
+}
+
+.photo-two {
+
+  transform: rotate(4deg) translateY(-10px);
+
+}
+
+.photo-three {
+
+  transform: rotate(-2deg);
+
+}
+
+.polaroid input {
+
+  display: none;
+
+}
+
+.photo-frame {
+
+  display: block;
+
+  cursor: pointer;
+
+  position: relative;
+
+}
+
+.polaroid img {
+
+  display: block;
+
+  width: 100%;
+
+  height: 125px;
+
+  object-fit: cover;
+
+  background: #e6d7bd;
+
+}
+
+.photo-placeholder {
+
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 13px;
+
+  color: #9d6b4a;
+
+  background: #e6d7bd;
+
+  pointer-events: none;
+
+}
+
+.polaroid span {
+
+  display: block;
+
+  margin-top: 10px;
+
+  font-size: 14px;
+
+  font-style: italic;
+
+}
+
+.photo-caption {
+
+  font-family: Georgia, serif;
+
+  color: #75452e;
+
+  font-size: 15px;
+
+  line-height: 1.5;
+
+  font-style: italic;
+
+  text-align: center;
+
+  padding: 8px 5px;
+
+  max-width: 220px;
+
+  margin: 10px auto;
+
+}
+
+.letter {
+
+  padding: 20px;
+
+  margin: 25px 5px;
+
+  background: #f8edda;
+
+  border: 1px solid #d3b77d;
+
+  box-shadow: 2px 4px 10px rgba(80,50,25,.12);
+
+}
+
+.letter-title {
+
+  font-family: 'Great Vibes', cursive;
+
+  font-size: 31px;
+
+  color: #9d2929;
+
+  text-align: center;
+
+}
+
+.letter p {
+
+  font-size: 17px;
+
+  line-height: 1.7;
+
+}
+
+.letter-sign {
+
+  text-align: right;
+
+  font-family: 'Great Vibes', cursive;
+
+  font-size: 25px;
+
+}
+
+.page-bottom {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-top: 30px;
+
+}
+
+.third-page {
+
+  display: none;
+
+  width: min(580px, 100%);
+
+  min-height: 790px;
+
+  margin: auto;
+
+  padding: 35px 25px;
+
+  color: #75352c;
+
+  background: #f1e3c8;
+
+  border: 8px solid #b88a43;
+
+  box-shadow: inset 0 0 0 3px #8e302d,
+
+              inset 0 0 0 8px #d8b779,
+
+              0 12px 35px rgba(73,42,25,.3);
+
+}
+
+.gift-gallery {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 25px;
+
+  flex-wrap: wrap;
+
+  margin: 75px 0 45px;
+
+}
+
+.surprise-gift {
+
+  cursor: pointer;
+
+  text-align: center;
+
+  color: #8c302b;
+
+  font-style: italic;
+
+  transition: transform .3s;
+
+}
+
+.surprise-gift:hover {
+
+  transform: translateY(-10px);
+
+}
+
+.gift-box {
+
+  position: relative;
+
+  width: 95px;
+
+  height: 85px;
+
+  border: 2px solid #d7b66e;
+
+  box-shadow: 3px 7px 12px #0003;
+
+}
+
+.red-gift { background: #a73531; }
+
+.gold-gift { background: #c79b4d; }
+
+.green-gift { background: #315c40; }
+
+.gift-lid {
+
+  position: absolute;
+
+  top: -12px;
+
+  left: -8px;
+
+  width: 107px;
+
+  height: 17px;
+
+  background: #e3bd76;
+
+  border: 2px solid #b88a43;
+
+}
+
+.gift-ribbon {
+
+  position: absolute;
+
+  left: 38px;
+
+  height: 100%;
+
+  width: 17px;
+
+  background: #edcf91;
+
+}
+
+.gift-bow {
+
+  position: absolute;
+
+  width: 35px;
+
+  height: 24px;
+
+  top: -30px;
+
+  left: 28px;
+
+  border: 5px solid #d7b66e;
+
+  border-radius: 50%;
+
+}
+
+.surprise-gift span {
+
+  display: block;
+
+  margin-top: 25px;
+
+  font-size: 17px;
+
+}
+
+.gift-message {
+
+  min-height: 160px;
+
+  padding: 30px 25px;
+
+  margin: 20px 5px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  font-family: Georgia, serif;
+
+  font-size: 18px;
+
+  line-height: 1.8;
+
+  font-style: italic;
+
+  color: #75452e;
+
+  background: #f9eedb;
+
+  border: 1px solid #d3b77d;
+
+  box-shadow: inset 0 0 12px #d9c5a2;
+
+  animation: letterAppear .6s ease;
+
+}
+
+.fourth-page {
+
+  display: none;
+
+  width: min(580px, 100%);
+
+  min-height: 790px;
+
+  margin: auto;
+
+  padding: 35px 25px;
+
+  color: #75352c;
+
+  background: #f1e3c8;
+
+  border: 8px solid #b88a43;
+
+  box-shadow: inset 0 0 0 3px #8e302d,
+
+              inset 0 0 0 8px #d8b779,
+
+              0 12px 35px rgba(73,42,25,.3);
+
+}
+
+.envelope-area {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  margin: 65px 0 35px;
+
+}
+
+.envelope {
+
+  position: relative;
+
+  width: 230px;
+
+  height: 150px;
+
+  cursor: pointer;
+
+  perspective: 700px;
+
+  filter: drop-shadow(0 9px 8px #0003);
+
+}
+
+.envelope-back {
+
+  position: absolute;
+
+  inset: 0;
+
+  background: #a73531;
+
+  border: 2px solid #b88a43;
+
+}
+
+.letter-preview {
+
+  position: absolute;
+
+  width: 190px;
+
+  height: 125px;
+
+  left: 20px;
+
+  top: -35px;
+
+  background: #fff2d9;
+
+  border: 1px solid #c69b54;
+
+  text-align: center;
+
+  padding: 20px 8px;
+
+  color: #75352c;
+
+}
+
+.envelope-front {
+
+  position: absolute;
+
+  inset: 0;
+
+  background: #bd5544;
+
+  clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+
+}
+
+.envelope-flap {
+
+  position: absolute;
+
+  inset: 0;
+
+  background: #d17a5b;
+
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+
+  transform-origin: top;
+
+  transition: transform .6s ease;
+
+}
+
+.envelope.opened .envelope-flap {
+
+  transform: rotateX(180deg);
+
+}
+
+.envelope-seal {
+
+  position: absolute;
+
+  z-index: 3;
+
+  top: 55px;
+
+  left: 100px;
+
+  width: 30px;
+
+  height: 30px;
+
+  border-radius: 50%;
+
+  display: grid;
+
+  place-items: center;
+
+  background: #d7b66e;
+
+  color: #8e302d;
+
+  border: 1px solid #8e302d;
+
+}
+
+.envelope-hint {
+
+  margin-top: 30px;
+
+  font-style: italic;
+
+}
+
+.secret-letter {
+
+  display: none;
+
+  margin: 25px 5px;
+
+  padding: 32px 28px;
+
+  background:
+
+    repeating-linear-gradient(
+
+      0deg,
+
+      rgba(130,90,50,.025) 0px,
+
+      rgba(130,90,50,.025) 1px,
+
+      transparent 1px,
+
+      transparent 4px
+
+    ),
+
+    #fff2d9;
+
+  border: 1px solid #c69b54;
+
+  box-shadow:
+
+    inset 0 0 15px #d9c5a2,
+
+    0 5px 15px rgba(73,42,25,.12);
+
+  color: #75452e;
+
+  font-family: Georgia, serif;
+
+  line-height: 1.85;
+
+  text-align: justify;
+
+  animation: letterAppear .8s ease;
+
+}
+
+.secret-letter h2 {
+
+  text-align: center;
+
+  color: #8e302d;
+
+  font-family: Georgia, serif;
+
+  font-size: 25px;
+
+  font-style: italic;
+
+  margin-bottom: 28px;
+
+}
+
+.secret-letter p {
+
+  font-size: 15px;
+
+  margin: 18px 0;
+
+}
+
+.secret-letter .final-dedication {
+
+  color: #8e302d;
+
+  font-weight: bold;
+
+  font-style: italic;
+
+  text-align: center;
+
+  margin-top: 28px;
+
+}
+
+.secret-letter .letter-signature {
+
+  display: block;
+
+  text-align: right;
+
+  font-size: 19px;
+
+  line-height: 1.8;
+
+  color: #315c40;
+
+  font-style: italic;
+
+  margin-top: 30px;
+
+}
+
+@keyframes letterAppear {
+
+  from { opacity: 0; transform: translateY(15px); }
+
+  to { opacity: 1; transform: translateY(0); }
+
+}
+
+.game-page {
+
+  display: none;
+
+  width: min(580px, 100%);
+
+  min-height: 790px;
+
+  margin: auto;
+
+  padding: 35px 25px;
+
+  text-align: center;
+
+  color: #75352c;
+
+  background: #f1e3c8;
+
+  border: 8px solid #b88a43;
+
+  box-shadow: inset 0 0 0 3px #8e302d,
+
+              inset 0 0 0 8px #d8b779,
+
+              0 12px 35px rgba(73,42,25,.3);
+
+}
+
+.memory-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 14px;
+
+  margin: 45px auto 25px;
+
+  max-width: 390px;
+
+}
+
+.memory-card {
+
+  height: 105px;
+
+  border: 2px solid #b88a43;
+
+  background: #9d2929;
+
+  color: #f9e8c5;
+
+  font-size: 32px;
+
+  cursor: pointer;
+
+  border-radius: 8px;
+
+  box-shadow: 2px 4px 8px #0002;
+
+  transition: transform .2s;
+
+}
+
+.memory-card:hover {
+
+  transform: translateY(-4px);
+
+}
+
+.memory-card.matched {
+
+  background: #315c40;
+
+  cursor: default;
+
+}
+
+#game-status {
+
+  font-style: italic;
+
+  margin: 25px;
+
+}
+
+#final-surprise {
+
+  margin-top: 30px;
+
+  padding: 35px 25px;
+
+  background: #fff2d9;
+
+  border: 2px solid #c69b54;
+
+  box-shadow: inset 0 0 18px #d9c5a2,
+
+              0 5px 15px rgba(73,42,25,.15);
+
+  text-align: center;
+
+  color: #75452e;
+
+  animation: letterAppear 1s ease;
+
+}
+
+.final-decoration {
+
+  color: #b88a43;
+
+  font-size: 21px;
+
+  margin: 12px;
+
+}
+
+.final-small-title {
+
+  color: #a52e2b;
+
+  font-size: 12px;
+
+  letter-spacing: 2px;
+
+}
+
+#final-surprise h2 {
+
+  color: #315c40;
+
+  font-family: Georgia, serif;
+
+  font-size: 27px;
+
+}
+
+.final-message {
+
+  font-family: Georgia, serif;
+
+  font-size: 22px;
+
+  font-style: italic;
+
+  line-height: 1.8;
+
+  margin: 28px 0;
+
+}
+
+.final-signature {
+
+  font-family: Georgia, serif;
+
+  font-style: italic;
+
+  line-height: 1.8;
+
+  font-size: 17px;
+
+}
+
+.final-signature strong {
+
+  color: #a52e2b;
+
+  font-size: 25px;
+
+}
+
+.final-christmas {
+
+  color: #315c40;
+
+  font-family: Georgia, serif;
+
+  margin-top: 25px;
+
+  font-size: 19px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="cover">
+
+  <div class="cover-content">
+
+    <p class="cover-subtitle">✧ UNA DEDICATORIA ESPECIAL ✧</p>
+
+    <h1>Una Navidad para recordar</h1>
+
+    <div class="gold-line">✧ ───────── ✧</div>
+
+    <p class="dedication-intro">
+
+      Para Gena, con mucho cariño...
+
+    </p>
+
+    <div class="cover-dedications">
+
+      <p>
+
+        «Si pudiera pedirle algo al destino,
+
+        sería que nunca pierdas tu luz»
+
+      </p>
+
+      <p>
+
+        «Quizás entre millones de personas,
+
+        nuestras almas estaban destinadas a encontrarse»
+
+      </p>
+
+      <p>
+
+        «Hay personas que se convierten en un lugar
+
+        al que siempre queremos regresar»
+
+      </p>
+
+    </div>
+
+    <p class="cover-signature">
+
+      Con cariño,<br>
+
+      <strong>Nabo</strong>
+
+    </p>
+
+    <svg class="christmas-tree" viewBox="0 0 440 490">
+
+    <defs>
+
+      <linearGradient id="pine" x1="0" y1="0" x2="1" y2="1">
+
+        <stop stop-color="#668451"/>
+
+        <stop offset=".45" stop-color="#285437"/>
+
+        <stop offset="1" stop-color="#102d20"/>
+
+      </linearGradient>
+
+      <linearGradient id="pineLight" x1="0" y1="0" x2="1" y2="1">
+
+        <stop stop-color="#78945b"/>
+
+        <stop offset="1" stop-color="#315d3c"/>
+
+      </linearGradient>
+
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+
+        <stop stop-color="#fff0b0"/>
+
+        <stop offset="1" stop-color="#b77b2c"/>
+
+      </linearGradient>
+
+      <filter id="glow">
+
+        <feGaussianBlur stdDeviation="5" result="b"/>
+
+        <feMerge>
+
+          <feMergeNode in="b"/>
+
+          <feMergeNode in="SourceGraphic"/>
+
+        </feMerge>
+
+      </filter>
+
+    </defs>
+
+    <!-- Destellos -->
+
+    <g class="sparkles" fill="#ffe8a0" filter="url(#glow)">
+
+      <path d="M220 2 L227 22 L247 29 L227 36 L220 56 L213 36 L193 29 L213 22Z"/>
+
+      <path d="M75 145 L79 156 L91 160 L79 164 L75 176 L71 164 L59 160 L71 156Z"/>
+
+      <path d="M365 180 L369 192 L381 196 L369 200 L365 212 L361 200 L349 196 L361 192Z"/>
+
+      <circle cx="110" cy="250" r="4"/>
+
+      <circle cx="340" cy="270" r="4"/>
+
+    </g>
+
+    <!-- Tronco -->
+
+    <rect x="194" y="355" width="52" height="105" rx="8" fill="#75482c"/>
+
+    <!-- Capas traseras del árbol -->
+
+    <g fill="#173c29" stroke="#78915a" stroke-width="2">
+
+      <path d="M220 36 L157 151 L181 143 L115 236 L151 225 L75 333 L220 300 L365 333 L289 225 L325 236 L259 143 L283 151Z"/>
+
+      <path d="M220 125 L130 265 L166 253 L91 361 L220 335 L349 361 L274 253 L310 265Z"/>
+
+    </g>
+
+    <!-- Capas frontales, más voluminosas -->
+
+    <g fill="url(#pine)" stroke="#829b61" stroke-width="2.5" stroke-linejoin="round">
+
+      <path d="M220 43 L183 121 L202 114 L153 192 L179 184 L117 267 L165 253 L93 340 L220 318 L347 340 L275 253 L323 267 L261 184 L287 192 L238 114 L257 121Z"/>
+
+      <path d="M220 135 L175 210 L194 203 L145 279 L173 270 L120 343 L220 326 L320 343 L267 270 L295 279 L246 203 L265 210Z"/>
+
+      <path d="M220 230 L183 286 L198 282 L158 339 L220 326 L282 339 L242 282 L257 286Z"/>
+
+    </g>
+
+    <!-- Brillos en las ramas -->
+
+    <g fill="none" stroke="#a3b77a" stroke-width="3" opacity=".65">
+
+      <path d="M220 67 L185 119"/>
+
+      <path d="M160 198 L118 262"/>
+
+      <path d="M280 198 L322 262"/>
+
+      <path d="M175 280 L139 333"/>
+
+      <path d="M265 280 L301 333"/>
+
+    </g>
+
+    <!-- Guirnalda dorada -->
+
+    <path d="M177 150 Q220 184 263 150
+
+             M145 235 Q220 282 295 235
+
+             M120 313 Q220 365 320 313"
+
+          fill="none" stroke="#e9c878" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Luces -->
+
+    <g class="tree-lights" fill="#fff0a8" filter="url(#glow)">
+
+      <circle cx="180" cy="157" r="5"/>
+
+      <circle cx="245" cy="163" r="5"/>
+
+      <circle cx="151" cy="242" r="6"/>
+
+      <circle cx="218" cy="261" r="6"/>
+
+      <circle cx="285" cy="243" r="6"/>
+
+      <circle cx="128" cy="315" r="6"/>
+
+      <circle cx="192" cy="333" r="6"/>
+
+      <circle cx="250" cy="333" r="6"/>
+
+      <circle cx="310" cy="315" r="6"/>
+
+    </g>
+
+    <!-- Esferas -->
+
+    <g stroke="#f8df9d" stroke-width="2">
+
+      <circle cx="220" cy="103" r="10" fill="#b34b3c"/>
+
+      <circle cx="177" cy="207" r="11" fill="#d8aa4e"/>
+
+      <circle cx="260" cy="207" r="11" fill="#b34b3c"/>
+
+      <circle cx="144" cy="286" r="10" fill="#d8aa4e"/>
+
+      <circle cx="220" cy="293" r="12" fill="#a93e35"/>
+
+      <circle cx="295" cy="285" r="10" fill="#d8aa4e"/>
+
+    </g>
+
+    <!-- Estrella -->
+
+    <path class="top-star"
+
+      d="M220 5 L232 25 L255 29 L238 46 L242 69 L220 58 L198 69 L202 46 L185 29 L208 25Z"
+
+      fill="url(#gold)" stroke="#fff1ba" stroke-width="2" filter="url(#glow)"/>
+
+  </svg>
+
+    <!-- Regalos alrededor del tronco -->
+
+    <div class="drawn-gifts">
+
+    <svg viewBox="0 0 390 125">
+
+      <g stroke="#e8c77e" stroke-width="2.5">
+
+        <rect x="35" y="49" width="94" height="69" rx="4" fill="#a63f35"/>
+
+        <rect x="28" y="40" width="108" height="16" rx="3" fill="#c65b48"/>
+
+        <path d="M82 40 V118 M82 40 C43 7 53 2 82 33 C111 2 121 7 82 40"
+
+          fill="none" stroke="#f3d88e" stroke-width="6"/>
+
+        <rect x="145" y="24" width="105" height="94" rx="4" fill="#c89b45"/>
+
+        <rect x="138" y="15" width="119" height="16" rx="3" fill="#e0b96c"/>
+
+        <path d="M197 15 V118 M197 15 C158 -15 169 -19 197 9 C225 -19 236 -15 197 15"
+
+          fill="none" stroke="#fff0bd" stroke-width="6"/>
+
+        <rect x="267" y="53" width="89" height="65" rx="4" fill="#315e40"/>
+
+        <rect x="260" y="44" width="103" height="16" rx="3" fill="#4a7851"/>
+
+        <path d="M311 44 V118 M311 44 C277 16 286 11 311 38 C336 11 345 16 311 44"
+
+          fill="none" stroke="#e9cc8a" stroke-width="6"/>
+
+      </g>
+
+    </svg>
+
+  </div>
+
+    <button onclick="abrirLibro()">Abrir mi regalo ♥</button>
+
+  </div>
+
+</div>
+
+<div class="second-page" style="display:none;">
+
+  <div class="page-heading">
+
+    <span>CAPÍTULO I · NUESTROS RECUERDOS</span>
+
+    <h1>Pequeños momentos,<br>grandes recuerdos</h1>
+
+    <p>Las cosas más bonitas merecen ser recordadas...</p>
+
+    <div class="gold-line">✧ ───────── ✧</div>
+
+  </div>
+
+  <div class="photo-gallery">
+
+    <div class="polaroid">
+
+      <label for="upload1" class="photo-frame">
+
+
+        <img id="photo1" src="assets/foto-1.png" alt="Foto 1">
+
+        <span class="photo-placeholder" style="display:none;">＋ Agregar fotografía</span>
+
+      </label>
+
+      <input id="upload1" type="file" accept="image/*"
+
+        onchange="loadPhoto(event, 'photo1')">
+
+      <p class="photo-caption">
+
+        Un día especial para ti y un día q me hizo mucha ilusión
+
+      </p>
+
+    </div>
+
+    <div class="polaroid photo-two">
+
+      <label for="upload2" class="photo-frame">
+
+        <img id="photo2" src="assets/foto-2.jpeg" alt="Foto 2">
+
+        <span class="photo-placeholder" style="display:none;">＋ Agregar fotografía</span>
+
+      </label>
+
+      <input id="upload2" type="file" accept="image/*"
+
+        onchange="loadPhoto(event, 'photo2')">
+
+      <p class="photo-caption">
+
+        Momentos de estrés pero contigo se convertían en felicidad
+
+      </p>
+
+    </div>
+
+    <div class="polaroid photo-three">
+
+      <label for="upload3" class="photo-frame">
+
+        <img id="photo3" src="assets/foto-3.jpeg" alt="Foto 3">
+
+        <span class="photo-placeholder" style="display:none;">＋ Agregar fotografía</span>
+
+      </label>
+
+      <input id="upload3" type="file" accept="image/*"
+
+        onchange="loadPhoto(event, 'photo3')">
+
+      <p class="photo-caption">
+
+        Momentos de risa jugando
+
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="letter">
+
+    <div class="letter-title">Una pequeña carta</div>
+
+    <p>
+
+      Hay personas que hacen que los momentos sencillos
+
+      se conviertan en recuerdos inolvidables.
+
+      Esta Navidad quiero guardar un poquito de todo eso.
+
+    </p>
+
+    <div class="letter-sign">Con mucho cariño ♥</div>
+
+  </div>
+
+  <div class="page-bottom">
+
+    <span>CON CARIÑO, SIEMPRE</span>
+
+    <span>02 · 04</span>
+
+  </div>
+
+  <div style="text-align:center;">
+
+    <button onclick="siguientePagina()">Descubrir sorpresas →</button>
+
+  </div>
+
+</div>
+
+<div class="third-page" style="display:none;">
+
+  <div class="page-heading">
+
+    <span>CAPÍTULO II · UN POQUITO DE MAGIA</span>
+
+    <h1>Regalitos para ti</h1>
+
+    <p>Hay sorpresas que no necesitan envoltura...</p>
+
+    <div class="gold-line">✧ ───────── ✧</div>
+
+  </div>
+
+  <div class="gift-gallery">
+
+    <div class="surprise-gift" onclick="openGift(1)">
+
+      <div class="gift-box red-gift">
+
+        <div class="gift-lid"></div>
+
+        <div class="gift-ribbon"></div>
+
+        <div class="gift-bow"></div>
+
+      </div>
+
+      <span>Regalo 1</span>
+
+    </div>
+
+    <div class="surprise-gift" onclick="openGift(2)">
+
+      <div class="gift-box gold-gift">
+
+        <div class="gift-lid"></div>
+
+        <div class="gift-ribbon"></div>
+
+        <div class="gift-bow"></div>
+
+      </div>
+
+      <span>Regalo 2</span>
+
+    </div>
+
+    <div class="surprise-gift" onclick="openGift(3)">
+
+      <div class="gift-box green-gift">
+
+        <div class="gift-lid"></div>
+
+        <div class="gift-ribbon"></div>
+
+        <div class="gift-bow"></div>
+
+      </div>
+
+      <span>Regalo 3</span>
+
+    </div>
+
+  </div>
+
+  <div id="gift-message" class="gift-message">
+
+    Elige un regalito para descubrir tu sorpresa...
+
+  </div>
+
+  <div class="page-bottom">
+
+    <span>CON CARIÑO, SIEMPRE</span>
+
+    <span>03 · 04</span>
+
+  </div>
+
+  <div style="text-align:center;">
+
+    <button onclick="siguienteCarta()">Leer mi carta →</button>
+
+  </div>
+
+</div>
+
+<div class="fourth-page" style="display:none;">
+
+  <div class="page-heading">
+
+    <span>CAPÍTULO III · UN MENSAJE ESPECIAL</span>
+
+    <h1>Una carta para ti</h1>
+
+    <p>Hay palabras que merecen guardarse para siempre...</p>
+
+    <div class="gold-line">✧ ───────── ✧</div>
+
+  </div>
+
+  <div class="envelope-area">
+
+    <div class="envelope" onclick="openLetter()">
+
+      <div class="envelope-back"></div>
+
+      <div class="letter-preview">
+
+        <span>Para alguien muy especial</span>
+
+        <p>Con mucho cariño...</p>
+
+      </div>
+
+      <div class="envelope-front"></div>
+
+      <div class="envelope-flap"></div>
+
+      <div class="envelope-seal">♥</div>
+
+    </div>
+
+    <p class="envelope-hint">Haz clic en el sobre para abrir tu carta</p>
+
+  </div>
+
+  <div id="secret-letter" class="secret-letter">
+
+    <h2>Para una personita muy especial</h2>
+
+    <p>
+
+      A veces siento que las palabras no son suficientes para explicar lo mucho que alguien puede llegar a significar en nuestra vida, y creo que tú eres una de esas personas.
+
+    </p>
+
+    <p>
+
+      No sé si te lo digo lo suficiente, pero quiero que sepas que eres alguien demasiado especial para mí. Me encanta que, sin importar el día, el momento o lo que estemos haciendo, siempre encuentres la manera de hacerme reír. Incluso los momentos más simples se convierten en recuerdos bonitos cuando estoy contigo. No sé cómo lo haces, pero tienes esa capacidad de hacer que los días sean un poquito más felices y que cualquier tontería termine convirtiéndose en una de nuestras tantas locuras.
+
+    </p>
+
+    <p>
+
+      Quiero que sepas que cada risa, cada conversación, cada ocurrencia y cada momento que compartimos significa muchísimo para mí. Quizás para ti sean cosas pequeñas, pero yo las guardo con mucho cariño.
+
+    </p>
+
+    <p>
+
+      También espero que toda esa felicidad que tú me haces sentir pueda llegar a ti de alguna manera. Deseo que tengas muchísimos motivos para sonreír, que nunca pierdas esa esencia tan bonita que te caracteriza y que, incluso cuando la vida no sea tan amable contigo, nunca olvides lo increíble que eres. Mereces recibir todo el cariño, la alegría y las cosas bonitas que tantas veces les das a los demás.
+
+    </p>
+
+    <p>
+
+      Y aunque sabes que no soy la persona que mejor expresa sus sentimientos, quiero que tengas presente que te quiero muchísimo. A veces no sé cómo demostrarlo o qué decir, pero eso no significa que no lo sienta. De hecho, eres una de las mejores amistades que he tenido y me siento muy afortunada de haberte encontrado.
+
+    </p>
+
+    <p>
+
+      Gracias por ser tú, por hacerme reír hasta por las cosas más absurdas, por compartir tus locuras conmigo y por hacer que tantos días tengan algo especial.
+
+    </p>
+
+    <p>
+
+      Si pudiera pedirle algo al destino, sería que nunca nos falten historias que contar, tonterías por las que reírnos y momentos que algún día podamos recordar con una sonrisa.
+
+    </p>
+
+    <p class="final-dedication">
+
+      Ojalá la vida siempre te devuelva multiplicada toda la felicidad que dejas en quienes tenemos la suerte de conocerte. Y ojalá nunca olvides que, entre tantas personas en este mundo, yo tuve la suerte de coincidir contigo.
+
+    </p>
+
+    <span class="letter-signature">
+
+      Con muchísimo cariño,<br>
+
+      Nabo ❤️
+
+    </span>
+
+  </div>
+
+  <div class="page-bottom">
+
+    <span>UN RECUERDO PARA SIEMPRE</span>
+
+    <span>04 · 04</span>
+
+  </div>
+
+  <div style="text-align:center;">
+
+    <button onclick="abrirJuego()">Jugar y descubrir la sorpresa →</button>
+
+  </div>
+
+</div>
+
+<div class="game-page" style="display:none;">
+
+  <div class="page-heading">
+
+    <span>LA ÚLTIMA SORPRESA · NAVIDAD</span>
+
+    <h1>Un pequeño desafío</h1>
+
+    <p>Encuentra las tres parejas para descubrir tu mensaje.</p>
+
+    <div class="gold-line">✧ ───────── ✧</div>
+
+  </div>
+
+  <div class="memory-grid" id="memory-grid"></div>
+
+  <p id="game-status">Encuentra las 3 parejas. ¡Tú puedes!</p>
+
+  <div id="final-surprise" style="display:none;">
+
+    <div class="final-decoration">✧ ───── ♥ ───── ✧</div>
+
+    <p class="final-small-title">
+
+      UN ÚLTIMO MENSAJE PARA TI
+
+    </p>
+
+    <h2>Para Gena ❤️</h2>
+
+    <p class="final-message">
+
+      No sé cuántas páginas nos quedan por escribir
+
+      en esta historia, pero espero que muchas de ellas
+
+      sigan teniéndote a ti.
+
+    </p>
+
+    <div class="final-decoration">✧ ───────── ✧</div>
+
+    <p class="final-signature">
+
+      Con muchísimo cariño,<br>
+
+      <strong>Nabo</strong>
+
+    </p>
+
+    <p class="final-christmas">
+
+      ¡Feliz Navidad! 🎄
+
+    </p>
+
+  </div>
+
+</div>
+
+<script>
+
+function abrirLibro() {
+
+  document.querySelector(".cover").style.display = "none";
+
+  document.querySelector(".second-page").style.display = "block";
+
+}
+
+function siguientePagina() {
+
+  document.querySelector(".second-page").style.display = "none";
+
+  document.querySelector(".third-page").style.display = "block";
+
+}
+
+function openGift(number) {
+
+  const messages = {
+
+    1: "Entre tantos millones de personas y tantos caminos posibles, qué suerte haber coincidido contigo. Si pudiera elegir nuevamente, volvería a encontrarte en esta y en todas mis vidas.",
+
+    2: "Cuando los días se vuelvan grises, recuerda que incluso las estrellas necesitan la oscuridad para brillar. Ojalá nunca te falten motivos para sonreír y personas que te recuerden lo valiosa que eres. Y si alguna vez olvidas lo mucho que vales, espero que estas palabras te lo recuerden.",
+
+    3: "No sé qué aventuras nos esperan ni cuántas historias nos faltan por vivir, pero espero que nunca nos falten las risas, las locuras y esos momentos que solo nosotras entendemos. Gracias por llegar a mi vida y convertirte en alguien tan especial en tan poquito tiempo."
+
+  };
+
+  document.getElementById("gift-message").textContent = messages[number];
+
+}
+
+function terceraPagina() {
+
+  document.querySelector(".third-page").style.display = "none";
+
+  document.querySelector(".fourth-page").style.display = "block";
+
+}
+
+function siguienteCarta() {
+
+  document.querySelector(".third-page").style.display = "none";
+
+  document.querySelector(".fourth-page").style.display = "block";
+
+}
+
+function openLetter() {
+
+  document.querySelector(".envelope").classList.add("opened");
+
+  document.getElementById("secret-letter").style.display = "block";
+
+}
+
+let firstCard = null;
+
+let secondCard = null;
+
+let locked = false;
+
+let pairsFound = 0;
+
+function abrirJuego() {
+
+  document.querySelector(".fourth-page").style.display = "none";
+
+  document.querySelector(".game-page").style.display = "block";
+
+  iniciarJuego();
+
+}
+
+function iniciarJuego() {
+
+  const symbols = ["★", "★", "♥", "♥", "✦", "✦"];
+
+  const shuffled = symbols.sort(() => Math.random() - 0.5);
+
+  const grid = document.getElementById("memory-grid");
+
+  grid.innerHTML = "";
+
+  firstCard = null;
+
+  secondCard = null;
+
+  locked = false;
+
+  pairsFound = 0;
+
+  document.getElementById("final-surprise").style.display = "none";
+
+  document.getElementById("game-status").textContent =
+
+    "Encuentra las 3 parejas. ¡Tú puedes!";
+
+  shuffled.forEach(symbol => {
+
+    const card = document.createElement("button");
+
+    card.className = "memory-card";
+
+    card.textContent = "?";
+
+    card.dataset.symbol = symbol;
+
+    card.onclick = () => {
+
+      if (locked || card.classList.contains("matched") ||
+
+          card === firstCard) return;
+
+      card.textContent = symbol;
+
+      if (!firstCard) {
+
+        firstCard = card;
+
+        return;
+
+      }
+
+      secondCard = card;
+
+      locked = true;
+
+      if (firstCard.dataset.symbol === secondCard.dataset.symbol) {
+
+        firstCard.classList.add("matched");
+
+        secondCard.classList.add("matched");
+
+        pairsFound++;
+
+        firstCard = null;
+
+        secondCard = null;
+
+        locked = false;
+
+        if (pairsFound === 3) {
+
+          document.getElementById("game-status").textContent =
+
+            "¡Encontraste todas las parejas!";
+
+          document.getElementById("final-surprise").style.display = "block";
+
+        }
+
+      } else {
+
+        setTimeout(() => {
+
+          firstCard.textContent = "?";
+
+          secondCard.textContent = "?";
+
+          firstCard = null;
+
+          secondCard = null;
+
+          locked = false;
+
+        }, 850);
+
+      }
+
+    };
+
+    grid.appendChild(card);
+
+  });
+
+}
+
+function loadPhoto(event, id) {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+
+    const img = document.getElementById(id);
+
+    img.src = e.target.result;
+
+    const placeholder = img.nextElementSibling;
+
+    if (placeholder) placeholder.style.display = "none";
+
+  };
+
+  reader.readAsDataURL(file);
+
+}
+
+// Nieve decorativa
+
+for (let i = 0; i < 22; i++) {
+
+  const snow = document.createElement("div");
+
+  snow.className = "snow";
+
+  snow.textContent = "❄";
+
+  snow.style.left = Math.random() * 100 + "%";
+
+  snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+
+  snow.style.animationDelay = Math.random() * 6 + "s";
+
+  snow.style.fontSize = (10 + Math.random() * 14) + "px";
+
+  document.body.appendChild(snow);
+
+}
+
+</script>
+
+</body>
+
+</html>
